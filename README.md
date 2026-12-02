@@ -1,5 +1,16 @@
 # cachly-agents
 
+> **cachly today:** cachly is a shared team memory for AI coding tools, connected over MCP. "Explain it once. Every AI knows it." It works with Claude Code, Cursor, GitHub Copilot, Windsurf, Cline, Zed, Codex CLI, Gemini CLI, Google Antigravity, Grok Build and JetBrains IDEs, and there is an Obsidian plugin. Set it up with:
+>
+> ```bash
+> npx @cachly-dev/mcp-server@latest autopilot
+> ```
+>
+> More at [cachly.dev](https://cachly.dev/?utm_source=github&utm_medium=repo&utm_campaign=cachly-python-agents).
+>
+> **This repository:** a community-maintained Python client. It provides memory and cache adapters for LangChain, AutoGen and CrewAI on top of a cachly cache instance (chat history, message stores, key-value and semantic memory). The shared team memory itself is set up through the command above, not through this client.
+> By default, no generative AI model reads or rewrites your lessons. A small ranking model in the EU only scores them.
+
 > Official **cachly.dev** adapters for AI agent frameworks — persistent memory and semantic cache for LangChain, AutoGen, and CrewAI.
 
 [![PyPI](https://img.shields.io/pypi/v/cachly-agents?color=blue)](https://pypi.org/project/cachly-agents/)
@@ -15,9 +26,9 @@
 |---------|---------------|-------------------|
 | Agent memory | Ephemeral — lost on restart | Persistent across restarts, replicas, and agent runs |
 | Multi-agent sessions | Each agent has isolated memory | Shared namespace, one source of truth |
-| LLM costs | Every request regenerates | Semantic cache cuts 60 %+ of LLM calls |
+| LLM costs | Every request regenerates | Semantic cache answers repeated questions without a new LLM call |
 | Agent knowledge | Brittle keyword search | Recall by *meaning* — pgvector HNSW |
-| GDPR / data residency | Cloud provider may store in the US | German servers, EU data only |
+| GDPR / data residency | Cloud provider may store in the US | EU servers, EU data only |
 | Scale-out | In-process dict breaks with replicas | Redis scales horizontally out of the box |
 
 ---
@@ -160,7 +171,7 @@ with CachlySemanticMemory(
     ).data[0].embedding,
 ) as mem:
     # Store facts — they become vector embeddings
-    mem.remember("cachly is a managed Valkey cache for AI apps")
+    mem.remember("cachly is a shared team memory for AI coding tools")
     mem.remember("GDPR compliance is critical for EU companies")
     mem.remember("pgvector enables sub-millisecond ANN search", metadata={"topic": "tech"})
 
@@ -168,7 +179,7 @@ with CachlySemanticMemory(
     results = mem.recall("What cache service works for AI?", top_k=3)
     for r in results:
         print(f"  [{r.similarity:.2f}] {r.text}")
-        # → [0.94] cachly is a managed Valkey cache for AI apps
+        # → [0.94] cachly is a shared team memory for AI coding tools
 
     # Streaming recall (SSE) — replay cached answer at LLM-like speed
     for chunk in mem.stream_recall("How does cachly handle GDPR?"):
@@ -192,11 +203,10 @@ with CachlySemanticMemory(
 
 ## AI Dev Brain — Persistent Memory for Your Coding Assistant
 
-cachly ships a **30-tool MCP server** that gives Claude Code, Cursor, GitHub Copilot, and Windsurf a persistent memory across sessions — so they never forget your architecture, lessons learned, or last session context.
+cachly connects AI coding tools such as Claude Code, Cursor, GitHub Copilot and Windsurf to one shared team memory over MCP — so they never forget your architecture, lessons learned, or last session context.
 
 ```bash
-# One-time setup
-npx @cachly-dev/init
+npx @cachly-dev/mcp-server@latest autopilot
 ```
 
 Or configure manually in your editor (`~/.vscode/mcp.json` / `.cursor/mcp.json`):
@@ -230,7 +240,7 @@ learn_from_attempts(instance_id = "your-instance-id", topic = "category:keyword"
   outcome = "success", what_worked = "...", what_failed = "...", severity = "major")
 ```
 
-`session_start` returns a full briefing in **one call**: last session summary, relevant lessons, open failures, brain health. 60 % fewer file reads, instant context, zero re-discovery.
+`session_start` returns a full briefing in **one call**: last session summary, relevant lessons, open failures, brain health.
 
 → Full docs: [cachly.dev/docs/ai-memory](https://cachly.dev/docs/ai-memory)
 
@@ -238,7 +248,7 @@ learn_from_attempts(instance_id = "your-instance-id", topic = "category:keyword"
 
 ## Real-World Use Cases
 
-### 1. Customer Support Bot — Cut LLM Costs 60–80 %
+### 1. Customer Support Bot
 
 Users ask the same questions daily ("How do I reset my password?"). Cache LLM responses by meaning. The 51st user asking "password reset help" gets an instant cached answer — free.
 
@@ -256,7 +266,6 @@ memory = CachlySemanticMemory(
 result = await memory.recall("I forgot my password, help!")
 ```
 
-**Impact:** 60–80 % fewer LLM calls → **$500+/month saved** on a typical support bot.
 
 ---
 
