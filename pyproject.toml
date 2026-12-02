@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "cachly-agents"
 version = "0.2.0"
-description = "cachly.dev adapters for LangChain, AutoGen & CrewAI – persistent memory, semantic long-term memory, and semantic cache for AI agents"
+description = "Community-maintained cachly adapters for LangChain, AutoGen and CrewAI (agent memory). cachly is shared team memory for AI coding tools: https://cachly.dev"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "cachly.dev", email = "dev@cachly.dev"}]
-keywords = ["cache", "langchain", "autogen", "crewai", "ai", "llm", "redis", "semantic-cache", "semantic-memory", "pgvector"]
+keywords = ["cachly", "langchain", "autogen", "crewai", "agent-memory", "llm", "ai-agents"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
